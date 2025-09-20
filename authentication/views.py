@@ -253,6 +253,10 @@ class StudentProfileView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
             'recent_submissions': recent_submissions,
             'exam_performance': exam_performance,
             'grade_ranges': grade_ranges,
+            'total_exams': total_exams_taken,
+            'passed_exams': passed_exams,
+            'failed_exams': failed_exams,
+            'pass_rate': round(pass_rate, 2),
         })
         
         return context
