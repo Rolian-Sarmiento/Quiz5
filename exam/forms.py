@@ -61,7 +61,7 @@ class ExamForm(forms.ModelForm):
                     'This exam has no participants. Please select at least one student or change access type to "All Students".'
                 )
         elif access_type == 'all_students':
-            total_students = User.objects.filter(user_type='student').count()
+            total_students = CustomUser.objects.filter(user_type='student').count()
             if total_students == 0:
                 raise forms.ValidationError(
                     'Cannot create exam because there are no students in the system. Please register students first.'
