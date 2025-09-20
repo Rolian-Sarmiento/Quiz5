@@ -223,7 +223,11 @@ class StudentProfileView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
             avg_score = round(avg_score, 2) if avg_score else 0
         else:
             avg_score = 0
-        
+
+        passed_exams = all_submissions.filter(percentage__gte=60).count()
+        failed_exams = total_exams_taken - passed_exams
+        pass_rate = (passed_exams / total_exams_taken * 100) if total_exams_taken > 0 else 0
+
         # Get recent exam history (last 10)
         recent_submissions = all_submissions[:10]
         
