@@ -1,8 +1,8 @@
 from django import forms
 from django.contrib.auth.models import User
 from django.utils import timezone
-
-from .models import Exam
+from accounts.models import *
+from .models import *
 
 class ExamForm(forms.ModelForm):
     class Meta:
