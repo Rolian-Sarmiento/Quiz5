@@ -1,11 +1,5 @@
 from django.urls import path
-from .views import (
-    CustomLoginView, 
-    CustomLogoutView, 
-    SignInRedirectView,
-    StudentProfileView,
-    TeacherProfileView
-)
+from .views import *
 
 app_name = 'authentication'
 
