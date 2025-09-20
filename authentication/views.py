@@ -212,7 +212,7 @@ class StudentProfileView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
             student=student,
             is_completed=True
         ).select_related('exam').order_by('-submitted_at')
-        
+
         # Calculate average score
         total_exams_taken = all_submissions.count()
 
