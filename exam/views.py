@@ -559,7 +559,7 @@ class StudentExamView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
         context = super().get_context_data(**kwargs)
         exam = self.get_object()
         student = self.request.user
-        
+        context['exam_status'] = exam.get_status_for_student(student)
         # Get attempt information
         context['attempts_made'] = exam.get_student_attempts(student)
         context['remaining_attempts'] = exam.get_remaining_attempts(student)
