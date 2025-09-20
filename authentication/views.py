@@ -262,7 +262,8 @@ class StudentProfileView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
             'failed_exams': failed_exams,
             'pass_rate': round(pass_rate, 2),
         })
-        
+
+        context['grade_ranges'] = grade_ranges.items()
         return context
     
     def handle_no_permission(self):
