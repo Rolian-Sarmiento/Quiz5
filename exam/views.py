@@ -247,6 +247,8 @@ class ExamCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
         messages.error(self.request, 'Access denied. Teachers only.')
         return redirect('exam:dashboard')
 
+    def test_func(self):
+        return getattr(self.request.user, 'is_teacher', False)
 
 class QuestionManagementView(LoginRequiredMixin, UserPassesTestMixin, View):
     def test_func(self):
