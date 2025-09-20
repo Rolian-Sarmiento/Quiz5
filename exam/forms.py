@@ -26,7 +26,7 @@ class ExamForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         # Only show students in the allowed_students field
-        self.fields['allowed_students'].queryset = User.objects.filter(user_type='student')
+        self.fields['allowed_students'].queryset = CustomUser.objects.filter(user_type='student')
         self.fields['allowed_students'].help_text = 'Hold Ctrl/Cmd to select multiple students'
         
         # Convert datetime fields to local timezone for display
