@@ -214,6 +214,8 @@ class StudentProfileView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
         ).select_related('exam').order_by('-submitted_at')
         
         # Calculate average score
+        total_exams_taken = all_submissions.count()
+
         if total_exams_taken > 0:
             avg_score = all_submissions.aggregate(
                 avg=Avg('percentage')
