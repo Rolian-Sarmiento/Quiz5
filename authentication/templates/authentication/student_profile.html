@@ -3,6 +3,42 @@
 
 {% block title %}Student Profile - {{ student.get_full_name }}{% endblock %}
 
+
+        <div class="row mb-4 text-center">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="fw-bold">{{ total_exams }}</h3>
+                    <p class="text-muted mb-0">Total Exams</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="fw-bold text-success">{{ passed_exams }}</h3>
+                    <p class="text-muted mb-0">Passed Exams</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="fw-bold text-danger">{{ failed_exams }}</h3>
+                    <p class="text-muted mb-0">Failed Exams</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="fw-bold text-primary">{{ pass_rate }}%</h3>
+                    <p class="text-muted mb-0">Pass Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
 {% block content %}
 <div class="container mt-4">
     <!-- Profile Header -->
