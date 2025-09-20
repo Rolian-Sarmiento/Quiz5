@@ -20,11 +20,7 @@ from .models import (
     ExamSubmission, StudentAnswer
 )
 
-User = get_user_model()
-
-
-
-
+User = CustomUser
 
 class DashboardView(LoginRequiredMixin, ListView):
     template_name = 'exam/dashboard.html'
